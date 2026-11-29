@@ -13,3 +13,9 @@ Este repositorio contiene la implementación del módulo predictivo de merma.
 1. Clona el repositorio e instala las dependencias:
    ```bash
    pip install -r requirements.txt
+## 🧪 Pruebas
+El módulo cuenta con pruebas automatizadas para garantizar la integridad del contrato y la coherencia física del modelo.
+Para ejecutarlas:
+```bash
+pip install pytest
+pytest -q
