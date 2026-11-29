@@ -1,37 +1,42 @@
-import pandas as pd
+from pathlib import Path
 import numpy as np
+import pandas as pd
 
-# Fijamos una semilla para que los datos sean siempre los mismos
-np.random.seed(42)
+# Semilla para reproducibilidad
+rng = np.random.default_rng(42)
+N = 500 # Aumentamos a 500 registros para mejor entrenamiento
 
-# 1. Generamos 300 registros (el documento pide al menos 200)
-n_registros = 300
+temperatura = rng.uniform(8, 30, N)
+humedad = rng.uniform(50, 95, N)
+dias = rng.integers(1, 30, N)
+empaque = rng.choice(["Caja", "Malla", "Granel"], N)
 
-# 2. Creamos las variables simulando condiciones reales de un almacén
-temperatura = np.random.uniform(8, 30, n_registros) # Entre 8 y 30 grados
-humedad = np.random.uniform(50, 95, n_registros)    # Entre 50% y 95%
-dias_almacenamiento = np.random.randint(1, 30, n_registros) # De 1 a 30 días
-tipo_empaque = np.random.choice(['Caja', 'Malla', 'Granel'], n_registros)
+# Tasa diaria de deterioro: se duplica cada 10 °C (tipo Q10)
+Q10, T_REF, TASA_BASE = 2.0, 10.0, 0.012
+tasa = TASA_BASE * Q10 ** ((temperatura - T_REF) / 10)
 
-# 3. Calculamos la "merma" (porcentaje de daño) usando una fórmula lógica
-# A mayor temperatura, más días y menor humedad, mayor es la merma.
-# Usamos algo de "ruido" aleatorio para que no sea perfecto y parezca real.
-merma = (dias_almacenamiento * 1.5) + (temperatura * 0.8) + np.random.normal(0, 3, n_registros)
-# Ajustamos para que la merma quede entre 0% y 100%
-merma = np.clip(merma, 0, 100) 
+# Humedad: óptimo cerca de 85 %; muy baja deshidrata, muy alta favorece hongos
+f_hum = np.where(humedad < 85, 1 + 0.012 * (85 - humedad), 1 + 0.02 * (humedad - 85))
 
-# 4. Creamos la tabla (DataFrame) con Pandas
+# Empaque: protege más o menos
+f_emp = pd.Series(empaque).map({"Caja": 0.8, "Malla": 1.0, "Granel": 1.3}).to_numpy()
+
+# Merma saturante (0-100 %) y ruido que crece con la merma
+merma = 100 * (1 - np.exp(-tasa * f_hum * f_emp * dias))
+merma = merma + rng.normal(0, 1 + 0.06 * merma)
+merma = np.clip(merma, 0, 100)
+
 df = pd.DataFrame({
-    'temperatura_c': np.round(temperatura, 1),
-    'humedad_relativa': np.round(humedad, 1),
-    'dias_almacenamiento': dias_almacenamiento,
-    'tipo_empaque': tipo_empaque,
-    'merma_porcentaje': np.round(merma, 1)
+    "temperatura_c": temperatura.round(1),
+    "humedad_relativa": humedad.round(1),
+    "dias_almacenamiento": dias,
+    "tipo_empaque": empaque,
+    "merma_porcentaje": merma.round(1),
 })
 
-# 5. Guardamos el archivo en formato CSV en la carpeta data/tabular
-ruta_guardado = '../data/tabular/dataset_mangos.csv'
-df.to_csv(ruta_guardado, index=False)
-
-print("¡Dataset creado con éxito!")
-print(df.head()) # Muestra los primeros 5 registros en pantalla
+# Ruta relativa al archivo: funciona desde cualquier carpeta
+ruta = Path(__file__).resolve().parents[1] / "data" / "tabular" / "dataset_mangos.csv"
+ruta.parent.mkdir(parents=True, exist_ok=True)
+df.to_csv(ruta, index=False)
+print(f"Dataset creado: {ruta}")
+print(df.describe())

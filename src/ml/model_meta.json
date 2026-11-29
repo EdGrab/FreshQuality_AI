@@ -1,0 +1,22 @@
+{
+  "margen_error_p90": 7.12,
+  "rangos": {
+    "temperatura_c": [
+      8,
+      30
+    ],
+    "humedad_relativa": [
+      50,
+      95
+    ],
+    "dias_almacenamiento": [
+      1,
+      29
+    ]
+  },
+  "empaques": [
+    "Caja",
+    "Malla",
+    "Granel"
+  ]
+}

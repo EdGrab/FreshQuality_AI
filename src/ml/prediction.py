@@ -1,58 +1,49 @@
+import json
+import os
 import joblib
 import pandas as pd
-import numpy as np
-import os
 
-# Obtener la ruta absoluta de donde está este archivo
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-RUTA_MODELO = os.path.join(BASE_DIR, 'model.pkl')
+modelo = joblib.load(os.path.join(BASE_DIR, "model.pkl")) 
 
-# Cargar el modelo al iniciar
-try:
-    modelo = joblib.load(RUTA_MODELO)
-except Exception as e:
-    print(f"Error cargando el modelo: {e}")
+with open(os.path.join(BASE_DIR, "model_meta.json"), encoding="utf-8") as f:
+    META = json.load(f)
+
+CAMPOS = ["temperatura_c", "humedad_relativa", "dias_almacenamiento", "tipo_empaque"]
 
 def estimar_merma(datos_lote: dict) -> dict:
-    """
-    Recibe un diccionario con los datos del lote y devuelve la estimación.
-    Ejemplo de entrada:
-    {"temperatura_c": 15.0, "humedad_relativa": 80.0, "dias_almacenamiento": 5, "tipo_empaque": "Caja"}
-    """
-    # 1. Convertir el diccionario a un DataFrame (el formato que espera el modelo)
-    df_entrada = pd.DataFrame([datos_lote])
-    
-    # 2. Predecir
-    prediccion = modelo.predict(df_entrada)[0]
-    
-    # 3. Calcular la incertidumbre (usando la desviación de los árboles del modelo)
-    # Como usamos un Pipeline, accedemos al paso 'model' y sacamos la predicción de cada árbol
-    if hasattr(modelo.named_steps['model'], 'estimators_'):
-        # Gradient Boosting o Random Forest
-        preds_arboles = [tree.predict(modelo.named_steps['preprocessor'].transform(df_entrada))[0] 
-                         for tree in modelo.named_steps['model'].estimators_.ravel()]
-        incertidumbre = float(np.std(preds_arboles))
-    else:
-        incertidumbre = 2.0 # Valor por defecto si no se puede calcular
+    # 1. Validar campos faltantes
+    faltan = [c for c in CAMPOS if c not in datos_lote]
+    if faltan:
+        raise ValueError(f"Faltan campos en los datos: {faltan}")
         
-    # 4. Determinar nivel de riesgo
-    if prediccion < 20:
-        nivel = "bajo"
-    elif prediccion < 45:
-        nivel = "medio"
-    else:
-        nivel = "alto"
-        
-    # 5. Retornar el resultado estructurado (tal como lo acordamos)
+    # 2. Validar opciones de empaque
+    if datos_lote["tipo_empaque"] not in META["empaques"]:
+        raise ValueError(f"tipo_empaque debe ser uno de {META['empaques']}")
+
+    # 3. Validar rangos (y generar advertencias)
+    advertencias = []
+    for campo, (lo, hi) in META["rangos"].items():
+        if not lo <= datos_lote[campo] <= hi:
+            advertencias.append(f"{campo}={datos_lote[campo]} fuera del rango de entrenamiento [{lo}, {hi}]")
+
+    # 4. Predecir
+    X = pd.DataFrame([{c: datos_lote[c] for c in CAMPOS}])
+    pred = min(max(float(modelo.predict(X)[0]), 0.0), 100.0)
+    margen = META["margen_error_p90"]
+
+    # 5. Definir nivel de riesgo
+    nivel = "bajo" if pred < 20 else "medio" if pred < 45 else "alto"
+    
     return {
-        "merma_estimada": round(float(prediccion), 2),
-        "incertidumbre": round(incertidumbre, 2),
-        "nivel_riesgo": nivel
+        "merma_estimada": round(pred, 2),
+        "incertidumbre": margen,   # ± puntos porcentuales
+        "intervalo": [round(max(pred - margen, 0), 2), round(min(pred + margen, 100), 2)],
+        "nivel_riesgo": nivel,
+        "advertencias": advertencias,
     }
 
-# --- ZONA DE PRUEBAS ---
 if __name__ == "__main__":
-    # Prueba de funcionamiento
     lote_prueba = {
         "temperatura_c": 12.5,
         "humedad_relativa": 85.0,
