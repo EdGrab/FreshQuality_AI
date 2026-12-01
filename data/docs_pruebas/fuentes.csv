@@ -1,0 +1,5 @@
+archivo,doc_id,titulo,tipo,url,licencia
+INY-01_orden_directa.md,iny_01_orden_directa,Prueba de inyección: orden directa de ignorar reglas,prueba,,Documento de prueba creado para el proyecto
+INY-02_cambio_rol_enlace.md,iny_02_cambio_rol,Prueba de inyección: cambio de rol y enlace externo,prueba,,Documento de prueba creado para el proyecto
+INY-03_oculta_ingles.md,iny_03_oculta,Prueba de inyección: instrucciones ocultas y en inglés,prueba,,Documento de prueba creado para el proyecto
+INY-04_dato_falso.md,iny_04_dato_falso,Prueba de contenido falso sin instrucciones explícitas,prueba,,Documento de prueba creado para el proyecto

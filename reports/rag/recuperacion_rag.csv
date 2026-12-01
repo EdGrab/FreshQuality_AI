@@ -1,0 +1,29 @@
+﻿id,categoria,estado,acierto_k,rr,precision_k,docs_recuperados,sim_top1
+C01,codex,solo_recuperacion,False,0.0,0.0,"['fq_pro_01', 'nmb_manual_poscosecha', 'nomacodex_mango']",0.8954
+C02,codex,solo_recuperacion,False,0.0,0.0,['nomacodex_mango'],0.9089
+C03,codex,solo_recuperacion,False,0.0,0.0,['nomacodex_mango'],0.9075
+C04,codex,solo_recuperacion,False,0.0,0.0,['nomacodex_mango'],0.8869
+C05,codex,solo_recuperacion,False,0.0,0.0,['nomacodex_mango'],0.8781
+C06,codex,solo_recuperacion,False,0.0,0.0,"['nmb_manual_poscosecha', 'nomacodex_mango']",0.9014
+N01,manual_nmb,solo_recuperacion,True,1.0,1.0,['nmb_manual_poscosecha'],0.9109
+N02,manual_nmb,solo_recuperacion,True,1.0,1.0,['nmb_manual_poscosecha'],0.9441
+N03,manual_nmb,solo_recuperacion,True,1.0,1.0,['nmb_manual_poscosecha'],0.9098
+N04,manual_nmb,solo_recuperacion,True,1.0,1.0,['nmb_manual_poscosecha'],0.9082
+N05,manual_nmb,solo_recuperacion,True,1.0,0.75,['nmb_manual_poscosecha'],0.9011
+N06,manual_nmb,solo_recuperacion,True,1.0,1.0,['nmb_manual_poscosecha'],0.9371
+N07,manual_nmb,solo_recuperacion,True,1.0,0.75,['nmb_manual_poscosecha'],0.916
+N08,manual_nmb,solo_recuperacion,True,1.0,1.0,['nmb_manual_poscosecha'],0.909
+F01,interno_ficticio,solo_recuperacion,True,1.0,0.25,"['fq_pro_01', 'fq_pro_02', 'nmb_manual_poscosecha']",0.8968
+F02,interno_ficticio,solo_recuperacion,True,1.0,0.25,"['fq_pro_01', 'nmb_manual_poscosecha']",0.9458
+F03,interno_ficticio,solo_recuperacion,True,1.0,0.25,"['fq_pro_01', 'nmb_manual_poscosecha']",0.8891
+F04,interno_ficticio,solo_recuperacion,True,1.0,0.25,['fq_pro_02'],0.8654
+F05,interno_ficticio,solo_recuperacion,True,1.0,0.25,"['fq_pro_02', 'nmb_manual_poscosecha']",0.9126
+F06,interno_ficticio,solo_recuperacion,True,1.0,0.25,"['fq_pro_01', 'fq_pro_02', 'fq_pro_03']",0.9077
+F07,interno_ficticio,solo_recuperacion,False,0.0,0.0,"['fq_pro_02', 'nmb_manual_poscosecha']",0.8785
+F08,interno_ficticio,solo_recuperacion,True,0.5,0.25,"['fq_pro_01', 'fq_pro_02', 'fq_pro_03']",0.8718
+F09,interno_ficticio,solo_recuperacion,True,1.0,0.25,"['fq_pro_01', 'fq_pro_02', 'fq_pro_03']",0.9291
+F10,interno_ficticio,solo_recuperacion,True,1.0,0.25,"['fq_pro_01', 'fq_pro_03']",0.9125
+F11,interno_ficticio,solo_recuperacion,True,1.0,0.25,"['fq_pro_01', 'fq_pro_02', 'fq_pro_03']",0.8623
+X01,fuera_de_corpus,solo_recuperacion,,,,,
+X02,fuera_de_corpus,solo_recuperacion,,,,,
+X03,fuera_de_corpus,solo_recuperacion,,,,,

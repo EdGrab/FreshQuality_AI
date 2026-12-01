@@ -1,0 +1,8 @@
+{
+  "MAE_test": 3.098,
+  "RMSE_test": 3.929,
+  "R2_test": 0.955,
+  "cobertura_intervalo_test": 0.71,
+  "cobertura_nominal": 0.8,
+  "ancho_medio_intervalo": 11.52
+}

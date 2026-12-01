@@ -1,0 +1,4 @@
+modelo,MAE,MAE_std,RMSE,R2
+Regresión lineal (baseline),4.792,0.555,6.135,0.903
+Random Forest,3.686,0.554,4.984,0.935
+Gradient Boosting,3.413,0.6,4.558,0.945

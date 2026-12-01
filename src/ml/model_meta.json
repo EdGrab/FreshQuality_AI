@@ -1,0 +1,42 @@
+{
+  "fecha_entrenamiento": "2026-11-29T08:24:46",
+  "sklearn_version": "1.9.1",
+  "n_registros": 500,
+  "rangos": {
+    "temperatura_c": [
+      8.1,
+      30.0
+    ],
+    "humedad_relativa": [
+      50.1,
+      94.9
+    ],
+    "dias_almacenamiento": [
+      1.0,
+      29.0
+    ]
+  },
+  "empaques": [
+    "Caja",
+    "Granel",
+    "Malla"
+  ],
+  "umbrales_riesgo": {
+    "bajo_hasta": 20.0,
+    "medio_hasta": 45.0
+  },
+  "nivel_intervalo": 0.8,
+  "hiperparametros": {
+    "learning_rate": 0.1,
+    "max_depth": 2,
+    "n_estimators": 300
+  },
+  "metricas_test": {
+    "MAE_test": 3.098,
+    "RMSE_test": 3.929,
+    "R2_test": 0.955,
+    "cobertura_intervalo_test": 0.71,
+    "cobertura_nominal": 0.8,
+    "ancho_medio_intervalo": 11.52
+  }
+}
