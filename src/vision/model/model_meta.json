@@ -1,0 +1,16 @@
+{
+  "architecture": "efficientnet_b0",
+  "weights_file": "best_model.pth",
+  "image_size": 224,
+  "classes": {
+    "sin_dano": "Sin daño visible",
+    "magulladura": "Magulladura",
+    "mancha": "Mancha superficial",
+    "deterioro": "Deterioro aparente"
+  },
+  "confidence_threshold": 0.65,
+  "margin_threshold": 0.15,
+  "training_manifest": "data\\images\\manifest.csv",
+  "best_epoch": 5,
+  "best_validation_macro_f1": 0.990843023255814
+}

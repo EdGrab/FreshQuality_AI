@@ -1,0 +1,76 @@
+{
+  "coleccion": "principal",
+  "modelo_embeddings": "intfloat/multilingual-e5-small",
+  "dir_docs": [
+    "D:\\SISTEMAS INTELIGENTES\\FreshQuality_AI-versionV2\\data\\docs"
+  ],
+  "documentos": [
+    {
+      "doc_id": "fq_pro_01",
+      "titulo": "FQ-PRO-01 Protocolo interno de selección y clasificación (FICTICIO)",
+      "tipo": "interno_ficticio",
+      "archivo": "FQ-PRO-01_seleccion_clasificacion.md",
+      "hash": "b7c23cf6c7f305cf",
+      "paginas": 6,
+      "fragmentos": 6
+    },
+    {
+      "doc_id": "fq_pro_02",
+      "titulo": "FQ-PRO-02 Política interna de almacenamiento y control de merma (FICTICIO)",
+      "tipo": "interno_ficticio",
+      "archivo": "FQ-PRO-02_almacenamiento_merma.md",
+      "hash": "f294d46746350054",
+      "paginas": 6,
+      "fragmentos": 6
+    },
+    {
+      "doc_id": "fq_pro_03",
+      "titulo": "FQ-PRO-03 Procedimiento interno de trazabilidad de lotes (FICTICIO)",
+      "tipo": "interno_ficticio",
+      "archivo": "FQ-PRO-03_trazabilidad_lotes.md",
+      "hash": "d3cc23d4dee22bd0",
+      "paginas": 6,
+      "fragmentos": 6
+    },
+    {
+      "doc_id": "nmb_manual_poscosecha",
+      "titulo": "Manual de Prácticas para el Mejor Manejo Postcosecha del Mango (NMB / UF-IFAS)",
+      "tipo": "publico",
+      "archivo": "ManualPracticasMango.pdf",
+      "hash": "f6b9aa2f45b43872",
+      "paginas": 81,
+      "fragmentos": 385
+    },
+    {
+      "doc_id": "nomacodex_mango",
+      "titulo": "Microsoft Word - CXS_184s.doc",
+      "tipo": "publico",
+      "archivo": "NomaCODEX_Mango.pdf",
+      "hash": "0016270056da6e64",
+      "paginas": 4,
+      "fragmentos": 18
+    },
+    {
+      "doc_id": "prueba",
+      "titulo": "prueba",
+      "tipo": "publico",
+      "archivo": "prueba.md",
+      "hash": "73facfce15453c28",
+      "paginas": 1,
+      "fragmentos": 1
+    }
+  ],
+  "total_fragmentos": 422,
+  "fragmentos_sospechosos": [],
+  "parametros": {
+    "tam_fragmento": 900,
+    "solape": 150
+  },
+  "avisos": [
+    "NomaCODEX_Mango.pdf no está en fuentes.csv: se indexa sin título, URL ni licencia",
+    "prueba.md no está en fuentes.csv: se indexa sin título, URL ni licencia",
+    "NormaCODEX_Mango.pdf figura en fuentes.csv pero no se encontró el archivo",
+    "nmb_manual_poscosecha: 2 páginas sin texto extraíble (imágenes o escaneo)"
+  ],
+  "fecha": "2026-12-01T07:46:36"
+}

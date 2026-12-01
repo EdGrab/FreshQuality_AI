@@ -1,0 +1,6 @@
+pymupdf
+chromadb
+sentence-transformers
+langchain-core
+langchain-ollama
+pydantic

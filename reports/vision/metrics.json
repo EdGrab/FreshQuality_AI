@@ -1,0 +1,87 @@
+{
+  "test_accuracy": 0.9857142857142858,
+  "test_macro_precision": 0.9880494505494506,
+  "test_macro_recall": 0.9826174583911235,
+  "test_macro_f1": 0.9852657004830918,
+  "recall_by_class": {
+    "Sin daño visible": 0.9714285714285714,
+    "Magulladura": 1.0,
+    "Mancha superficial": 0.96875,
+    "Deterioro aparente": 0.9902912621359223
+  },
+  "classification_report": {
+    "Sin daño visible": {
+      "precision": 0.9714285714285714,
+      "recall": 0.9714285714285714,
+      "f1-score": 0.9714285714285714,
+      "support": 35.0
+    },
+    "Magulladura": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 40.0
+    },
+    "Mancha superficial": {
+      "precision": 1.0,
+      "recall": 0.96875,
+      "f1-score": 0.9841269841269841,
+      "support": 32.0
+    },
+    "Deterioro aparente": {
+      "precision": 0.9807692307692307,
+      "recall": 0.9902912621359223,
+      "f1-score": 0.9855072463768116,
+      "support": 103.0
+    },
+    "accuracy": 0.9857142857142858,
+    "macro avg": {
+      "precision": 0.9880494505494506,
+      "recall": 0.9826174583911235,
+      "f1-score": 0.9852657004830918,
+      "support": 210.0
+    },
+    "weighted avg": {
+      "precision": 0.9858058608058609,
+      "recall": 0.9857142857142858,
+      "f1-score": 0.9857109993755957,
+      "support": 210.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      34,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      40,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      31,
+      1
+    ],
+    [
+      1,
+      0,
+      0,
+      102
+    ]
+  ],
+  "dataset_size": 1400,
+  "split_sizes": {
+    "train": 980,
+    "validation": 210,
+    "test": 210
+  },
+  "grouping_used": "group_id",
+  "best_epoch": 5,
+  "best_validation_macro_f1": 0.990843023255814,
+  "data_origin_note": "Registrar que las imagenes proceden de MangoDHDS y documentar la correspondencia aproximada entre sus categorias originales y las cuatro categorias del proyecto."
+}
