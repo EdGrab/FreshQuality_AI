@@ -1,0 +1,39 @@
+{
+  "codigo_lote": "l-00001",
+  "fecha_inspeccion": "2026-12-01T18:59:33",
+  "datos": {
+    "codigo_lote": "l-00001",
+    "temperatura_c": 12.0,
+    "humedad_relativa": 85.0,
+    "dias_almacenamiento": 7.0,
+    "tipo_empaque": "Caja"
+  },
+  "fotografia": "data\\inspecciones\\l-00001_20261201_185929_286121\\fotografia_original.jpg",
+  "resultados": {
+    "ml": {
+      "estado": "ok",
+      "resultado": {
+        "merma_estimada": 8.26,
+        "incertidumbre": 3.08,
+        "intervalo": [
+          6.66,
+          12.81
+        ],
+        "nivel_riesgo": "bajo",
+        "advertencias": []
+      },
+      "error": null
+    },
+    "vision": {
+      "estado": "ok",
+      "resultado": {
+        "defecto": "Sin daño visible",
+        "confianza": 0.6676,
+        "estado": "evaluable",
+        "advertencias": []
+      },
+      "error": null
+    },
+    "huella": "8f1777f56119e2d016b93d4143853b8b1af4a9ff8fe9052bfb0dfb4c1fb1f0e0"
+  }
+}

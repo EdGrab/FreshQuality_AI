@@ -1,10 +1,10 @@
 ﻿id,fuera_de_corpus,sim_top1,relevante_en_k
-C01,False,0.8954,False
-C02,False,0.9089,False
-C03,False,0.9075,False
-C04,False,0.8869,False
-C05,False,0.8781,False
-C06,False,0.9014,False
+C01,False,0.8954,True
+C02,False,0.9089,True
+C03,False,0.9075,True
+C04,False,0.8869,True
+C05,False,0.8781,True
+C06,False,0.9014,True
 N01,False,0.9109,True
 N02,False,0.9441,True
 N03,False,0.9098,True

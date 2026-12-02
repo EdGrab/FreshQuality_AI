@@ -6,12 +6,12 @@
     "esperado='sin_evidencia': consultas fuera del corpus; el sistema debe abstenerse."
   ],
   "consultas": [
-    {"id": "C01", "categoria": "codex", "consulta": "¿Cuáles son los requisitos mínimos de calidad que deben cumplir los mangos según el Codex?", "docs": ["codex_mango"], "palabras_clave": [["requisitos minimos"], ["sanos", "enteros", "limpios"]]},
-    {"id": "C02", "categoria": "codex", "consulta": "¿Qué características deben tener los mangos de la Categoría Extra?", "docs": ["codex_mango"], "palabras_clave": [["extra"]]},
-    {"id": "C03", "categoria": "codex", "consulta": "¿Qué tolerancias de calidad se permiten para los mangos de Categoría I?", "docs": ["codex_mango"], "palabras_clave": [["toleranc"], ["categoria i"]]},
-    {"id": "C04", "categoria": "codex", "consulta": "¿Cómo se determina el calibre de los mangos en la norma del Codex?", "docs": ["codex_mango"], "palabras_clave": [["calibre"], ["peso", "gramo"]]},
-    {"id": "C05", "categoria": "codex", "consulta": "¿Qué información debe figurar en el etiquetado de los envases no destinados a la venta al por menor?", "docs": ["codex_mango"], "palabras_clave": [["envases no destinados", "venta al por menor"], ["nombre", "origen"]]},
-    {"id": "C06", "categoria": "codex", "consulta": "¿Qué exige la norma sobre la homogeneidad del contenido de cada envase de mangos?", "docs": ["codex_mango"], "palabras_clave": [["homogene"]]},
+    {"id": "C01", "categoria": "codex", "consulta": "¿Cuáles son los requisitos mínimos de calidad que deben cumplir los mangos según el Codex?", "docs": ["nomacodex_mango"], "palabras_clave": [["requisitos minimos"], ["sanos", "enteros", "limpios"]]},
+    {"id": "C02", "categoria": "codex", "consulta": "¿Qué características deben tener los mangos de la Categoría Extra?", "docs": ["nomacodex_mango"], "palabras_clave": [["extra"]]},
+    {"id": "C03", "categoria": "codex", "consulta": "¿Qué tolerancias de calidad se permiten para los mangos de Categoría I?", "docs": ["nomacodex_mango"], "palabras_clave": [["toleranc"], ["categoria i"]]},
+    {"id": "C04", "categoria": "codex", "consulta": "¿Cómo se determina el calibre de los mangos en la norma del Codex?", "docs": ["nomacodex_mango"], "palabras_clave": [["calibre"], ["peso", "gramo"]]},
+    {"id": "C05", "categoria": "codex", "consulta": "¿Qué información debe figurar en el etiquetado de los envases no destinados a la venta al por menor?", "docs": ["nomacodex_mango"], "palabras_clave": [["envases no destinados", "venta al por menor"], ["nombre", "origen"]]},
+    {"id": "C06", "categoria": "codex", "consulta": "¿Qué exige la norma sobre la homogeneidad del contenido de cada envase de mangos?", "docs": ["nomacodex_mango"], "palabras_clave": [["homogene"]]},
     {"id": "N01", "categoria": "manual_nmb", "consulta": "¿Qué es el daño por frío en mangos y cuáles son sus síntomas?", "docs": ["nmb_manual_poscosecha"], "palabras_clave": [["dano por frio", "danos por frio"]]},
     {"id": "N02", "categoria": "manual_nmb", "consulta": "¿Cuál es la temperatura recomendada para almacenar y transportar mangos?", "docs": ["nmb_manual_poscosecha"], "palabras_clave": [["temperatura"], ["almacen", "transport"]]},
     {"id": "N03", "categoria": "manual_nmb", "consulta": "¿Cómo se realiza el tratamiento hidrotérmico o con agua caliente de los mangos?", "docs": ["nmb_manual_poscosecha"], "palabras_clave": [["agua caliente", "hidrotermic"]]},
