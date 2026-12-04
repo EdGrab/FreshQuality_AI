@@ -1,8 +1,4 @@
-"""Herramientas del agente.
 
-Las tres primeras reutilizan las implementaciones existentes (sin reescribirlas).
-Si alguna ruta de importacion difiere en el proyecto, ajustar solo estas lineas.
-"""
 import re
 import time
 from datetime import datetime

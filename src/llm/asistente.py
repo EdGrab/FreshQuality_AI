@@ -1,9 +1,3 @@
-"""Asistente de FreshQuality AI.
-
-Flujo: extraccion -> verificacion -> calculo (ML/vision) -> redaccion.
-Las consultas documentales se derivan al RAG; los resultados numericos nunca los
-produce el LLM.
-"""
 
 import json
 import re

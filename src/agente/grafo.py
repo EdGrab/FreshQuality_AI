@@ -1,9 +1,4 @@
-"""Grafo LangGraph: recibir_lote -> evaluar_foto -> estimar_merma -> recuperar_protocolo
--> proponer_inspeccion -> aprobar_por_calidad -> generar_ficha_calidad.
 
-Cualquier error o condicion de incertidumbre desvia el flujo a derivar_a_revision,
-sin generar recomendacion ni ficha.
-"""
 import functools
 import logging
 import operator
